@@ -1,0 +1,28 @@
+test_case_id,requirement_id,title,test_level,method,environment,status,last_executed,owner_team
+TC-001,REQ-001,Trip on 6 mA DC residual current,System,AUTOMATED,HIL rig,FAILED,2026-11-18,Safety
+TC-002,REQ-001,Trip on 30 mA AC residual current,System,AUTOMATED,HIL rig,PASSED,2026-11-18,Safety
+TC-003,REQ-002,Refuse charging without protective earth,Integration,AUTOMATED,HIL rig,PASSED,2026-11-12,Safety
+TC-004,REQ-003,Emergency stop during charging,System,MANUAL,Lab,PASSED,2026-10-30,Safety
+TC-005,REQ-004,Derating at 70 °C terminal temperature,System,AUTOMATED,Climate chamber,FAILED,2026-11-20,Power Electronics
+TC-006,REQ-004,Shutdown at 85 °C terminal temperature,System,AUTOMATED,Climate chamber,PASSED,2026-11-20,Power Electronics
+TC-007,REQ-006,22 kW three-phase charging,System,AUTOMATED,HIL rig,PASSED,2026-11-05,Power Electronics
+TC-008,REQ-006,Current limit configuration,Integration,AUTOMATED,HIL rig,PASSED,2026-11-05,Power Electronics
+TC-009,REQ-007,Control pilot state transitions,Component,AUTOMATED,HIL rig,PASSED,2026-10-21,Power Electronics
+TC-010,REQ-008,Phase switching during a session,System,AUTOMATED,HIL rig,PASSED,2026-11-10,Power Electronics
+TC-011,REQ-009,"Metering accuracy at 10 %, 50 % and 100 % load",System,MANUAL,Lab,PASSED,2026-10-28,Compliance
+TC-012,REQ-009,Meter values sent to the backend,Integration,AUTOMATED,Lab,PASSED,2026-10-28,Compliance
+TC-013,REQ-010,Dynamic current limit over Modbus TCP,Integration,AUTOMATED,HIL rig,FAILED,2026-11-25,Firmware
+TC-014,REQ-011,Remote start transaction,Integration,AUTOMATED,Lab,PASSED,2026-11-02,Connectivity
+TC-015,REQ-011,Remote stop transaction,Integration,AUTOMATED,Lab,PASSED,2026-11-02,Connectivity
+TC-016,REQ-011,Boot notification and heartbeat,Integration,AUTOMATED,Lab,PASSED,2026-11-02,Connectivity
+TC-017,REQ-013,Buffer 1000 offline transactions,System,AUTOMATED,Lab,BLOCKED,2026-11-22,Connectivity
+TC-018,REQ-014,Ethernet to Wi-Fi failover,System,MANUAL,Lab,PASSED,2026-11-08,Connectivity
+TC-019,REQ-015,Firmware update with rollback,System,AUTOMATED,Lab,NOT_RUN,,Firmware
+TC-020,REQ-016,Reject outdated TLS versions,Integration,AUTOMATED,Lab,PASSED,2026-11-15,Connectivity
+TC-021,REQ-016,Validate the backend certificate,Integration,AUTOMATED,Lab,PASSED,2026-11-15,Connectivity
+TC-022,REQ-018,Authorise with a known RFID card,System,MANUAL,Lab,PASSED,2026-11-09,Firmware
+TC-023,REQ-018,Reject an unknown RFID card,System,MANUAL,Lab,PASSED,2026-11-09,Firmware
+TC-024,REQ-019,LED states in direct sunlight,Field,MANUAL,Field site,PASSED,2026-09-17,UX
+TC-025,REQ-021,Cold boot to Available,System,AUTOMATED,Lab,PASSED,2026-11-02,Firmware
+TC-026,REQ-022,Charging at -25 °C,System,AUTOMATED,Climate chamber,PASSED,2026-10-14,Power Electronics
+TC-027,REQ-022,Charging at +50 °C,System,AUTOMATED,Climate chamber,PASSED,2026-10-15,Power Electronics

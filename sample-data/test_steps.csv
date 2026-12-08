@@ -1,0 +1,65 @@
+step_id,test_case_id,step_number,action,expected_result,actual_result,status
+STP-001,TC-001,1,Start a charging session at 16 A with the vehicle simulator,Session reaches state C (charging),State C reached,PASSED
+STP-002,TC-001,2,Inject a 6 mA DC residual current,Main contactor opens within 100 ms,Contactor opened after 128 ms,FAILED
+STP-003,TC-001,3,Read the status reported to the backend,StatusNotification with error code GroundFailure,,SKIPPED
+STP-004,TC-002,1,Start a charging session at 32 A,Session reaches state C,State C reached,PASSED
+STP-005,TC-002,2,Inject a 30 mA AC residual current,Main contactor opens within 100 ms,Contactor opened after 41 ms,PASSED
+STP-006,TC-002,3,Try to restart the session without a reset,Charger stays locked out,Charger locked out,PASSED
+STP-007,TC-003,1,Disconnect protective earth on the test rig,Charger shows a fault on the LED ring,LED ring red,PASSED
+STP-008,TC-003,2,Plug in the vehicle simulator,Charger does not energise the outlet,Outlet stayed de-energised,PASSED
+STP-009,TC-003,3,Reconnect protective earth and plug in again,Session starts normally,Session started,PASSED
+STP-010,TC-004,1,Start a three-phase session at 32 A,Session reaches state C,State C reached,PASSED
+STP-011,TC-004,2,Press the emergency stop button,Current drops to 0 A within 1 s,0 A after 0.4 s,PASSED
+STP-012,TC-004,3,Release the emergency stop,Session does not resume automatically,Session stayed stopped,PASSED
+STP-013,TC-005,1,Charge at 32 A and heat the terminal block to 68 °C,Charger keeps 32 A,32 A,PASSED
+STP-014,TC-005,2,Raise the terminal temperature to 70 °C,Current reduced to 16 A or less within 10 s,Derating started only at 74 °C,FAILED
+STP-015,TC-005,3,Cool the terminal block to 60 °C,Full current is restored,,SKIPPED
+STP-016,TC-006,1,Charge at 16 A and heat the terminal block to 85 °C,Session stops with error OverTemperature,Stopped with OverTemperature,PASSED
+STP-017,TC-006,2,Cool the terminal block to 60 °C,Charger returns to Available,Available,PASSED
+STP-018,TC-007,1,Configure a 32 A current limit,Configuration accepted,Accepted,PASSED
+STP-019,TC-007,2,Charge for 30 min on three phases,32 A ± 0.5 A on every phase,31.8 A average,PASSED
+STP-020,TC-007,3,Read the charging power,22 kW ± 2 %,21.9 kW,PASSED
+STP-021,TC-008,1,Set the current limit to 10 A,PWM duty cycle 16.7 %,16.7 %,PASSED
+STP-022,TC-008,2,Set the current limit to 32 A,PWM duty cycle 53.3 %,53.3 %,PASSED
+STP-023,TC-009,1,"Simulate states A, B and C in order",Every transition is logged with the right state,All transitions logged,PASSED
+STP-024,TC-009,2,Simulate state E (control pilot short circuit),Charging stops and a fault is raised,"Stopped, fault raised",PASSED
+STP-025,TC-009,3,Simulate state F,Charger reports a fault,Fault reported,PASSED
+STP-026,TC-010,1,Start a one-phase session at 16 A,Session reaches state C,State C reached,PASSED
+STP-027,TC-010,2,Request a switch to three phases,Switch completes without ending the session,"Switched in 3.1 s, session kept",PASSED
+STP-028,TC-010,3,Request a switch back to one phase,Switch completes without ending the session,"Switched in 2.9 s, session kept",PASSED
+STP-029,TC-011,1,Connect the reference meter in series,Reference meter reads the same voltage,Readings match,PASSED
+STP-030,TC-011,2,Charge 1 h at 10 % load,Energy error 1 % or less,0.6 %,PASSED
+STP-031,TC-011,3,Charge 1 h at 50 % load,Energy error 1 % or less,0.5 %,PASSED
+STP-032,TC-011,4,Charge 1 h at 100 % load,Energy error 1 % or less,0.4 %,PASSED
+STP-033,TC-012,1,Run a 15 min session,MeterValues are sent every 60 s,15 MeterValues received,PASSED
+STP-034,TC-012,2,Compare the final meter value with the reference meter,Difference 1 % or less,0.3 %,PASSED
+STP-035,TC-013,1,Start a session at 32 A,Session reaches state C,State C reached,PASSED
+STP-036,TC-013,2,Energy manager writes a 10 A limit,Charger applies 10 A within 5 s,Applied after 8.2 s,FAILED
+STP-037,TC-013,3,Disconnect the energy manager,Charger falls back to 6 A,,SKIPPED
+STP-038,TC-014,1,Backend sends RemoteStartTransaction,Charger answers Accepted,Accepted,PASSED
+STP-039,TC-014,2,Plug in the vehicle simulator,StartTransaction is sent and charging begins,Charging began,PASSED
+STP-040,TC-015,1,Backend sends RemoteStopTransaction during a session,Charger answers Accepted,Accepted,PASSED
+STP-041,TC-015,2,Check the session,StopTransaction is sent and current is 0 A,Stopped,PASSED
+STP-042,TC-016,1,Power on the charger,BootNotification is sent,Sent after 41 s,PASSED
+STP-043,TC-016,2,Wait 10 min,Heartbeat at the configured interval,Heartbeat every 300 s,PASSED
+STP-044,TC-017,1,Disconnect the backend,Charger switches to offline mode,Offline mode active,PASSED
+STP-045,TC-017,2,Run 1000 simulated sessions,All 1000 transactions are stored,Blocked: session simulator licence expired,BLOCKED
+STP-046,TC-017,3,Reconnect the backend,All stored transactions are synchronised,,NOT_RUN
+STP-047,TC-018,1,"Connect Ethernet and Wi-Fi, start a session",Backend connection over Ethernet,Ethernet active,PASSED
+STP-048,TC-018,2,Unplug the Ethernet cable,Backend connection over Wi-Fi within 30 s,Wi-Fi after 12 s,PASSED
+STP-049,TC-019,1,Start a firmware update from the backend,Update is downloaded and installed,,NOT_RUN
+STP-050,TC-019,2,Interrupt power during installation,Charger boots the previous firmware,,NOT_RUN
+STP-051,TC-019,3,Check the firmware version reported to the backend,Previous version is reported,,NOT_RUN
+STP-052,TC-020,1,Offer only TLS 1.0 from the test backend,Charger refuses the connection,Refused,PASSED
+STP-053,TC-020,2,Offer TLS 1.2,Connection established,Established,PASSED
+STP-054,TC-021,1,Present a self-signed server certificate,Charger refuses the connection,Refused,PASSED
+STP-055,TC-021,2,Present a certificate from the trusted CA,Connection established,Established,PASSED
+STP-056,TC-022,1,Hold a whitelisted card to the reader,LED ring turns green and the session can start,"Green, session started",PASSED
+STP-057,TC-023,1,Hold an unknown card to the reader,LED ring flashes red and no session starts,"Red flash, no session",PASSED
+STP-058,TC-024,1,Mount the charger facing south at noon,Charger is in direct sunlight,"Direct sunlight, 92 klx",PASSED
+STP-059,TC-024,2,Cycle through all five LED states,Every state is distinguishable from 3 m,All five distinguishable,PASSED
+STP-060,TC-025,1,Power on the charger,Charger reports Available within 60 s,Available after 52 s,PASSED
+STP-061,TC-026,1,Soak the charger at -25 °C for 4 h,Charger boots and reports Available,Available,PASSED
+STP-062,TC-026,2,Charge for 1 h at 32 A,Session completes without faults,Completed,PASSED
+STP-063,TC-027,1,Soak the charger at +50 °C for 4 h,Charger boots and reports Available,Available,PASSED
+STP-064,TC-027,2,Charge for 1 h,"Session completes, derating to 16 A or more allowed","Completed, derated to 24 A",PASSED

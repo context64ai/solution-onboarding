@@ -1,0 +1,25 @@
+requirement_id,title,description,category,priority,status,source,owner_team
+REQ-001,DC residual current detection,The charger shall detect DC residual currents of 6 mA or more and open the main contactor within 100 ms.,Safety,MUST,APPROVED,IEC 62955,Safety
+REQ-002,Protective earth continuity,The charger shall verify protective earth continuity before energising the outlet and refuse to charge if it is missing.,Safety,MUST,APPROVED,IEC 61851-1,Safety
+REQ-003,Emergency stop,Pressing the emergency stop shall reduce the charging current to 0 A within 1 s. The session shall not resume automatically.,Safety,MUST,APPROVED,Internal safety concept,Safety
+REQ-004,Over-temperature derating,The charger shall reduce the current to 16 A or less when the terminal temperature exceeds 70 °C and stop charging above 85 °C.,Safety,MUST,APPROVED,Internal safety concept,Power Electronics
+REQ-005,Welded contactor detection,At the end of every session the charger shall detect welded contactor contacts and lock itself out until serviced.,Safety,MUST,APPROVED,IEC 61851-1,Safety
+REQ-006,22 kW three-phase charging,The charger shall deliver up to 32 A per phase on three phases (22 kW).,Electrical,MUST,APPROVED,Product specification,Power Electronics
+REQ-007,Control pilot signalling,The charger shall implement control pilot states A to F and the PWM current signalling of IEC 61851-1.,Electrical,MUST,APPROVED,IEC 61851-1,Power Electronics
+REQ-008,Phase switching,The charger shall switch between one-phase and three-phase charging without ending the session.,Electrical,SHOULD,APPROVED,Product specification,Power Electronics
+REQ-009,Energy metering accuracy,Energy metering shall meet accuracy class B (error of 1 % or less) across 10 % to 100 % load.,Electrical,MUST,APPROVED,MID 2014/32/EU,Compliance
+REQ-010,Dynamic load management,The charger shall apply a current limit set by the building energy manager over Modbus TCP within 5 s and fall back to 6 A if the connection is lost.,Electrical,SHOULD,APPROVED,Customer request,Firmware
+REQ-011,OCPP 1.6J,"The charger shall support OCPP 1.6J, including remote start/stop, boot notification and heartbeat.",Connectivity,MUST,APPROVED,OCPP 1.6J,Connectivity
+REQ-012,OCPP 2.0.1,The charger should support OCPP 2.0.1 including device model and security profiles.,Connectivity,SHOULD,DRAFT,Roadmap,Connectivity
+REQ-013,Offline transaction buffer,When the backend is unreachable the charger shall store up to 1000 transactions and synchronise them after reconnecting.,Connectivity,MUST,APPROVED,Product specification,Connectivity
+REQ-014,Network failover,The charger shall switch from Ethernet to Wi-Fi within 30 s when the wired connection fails.,Connectivity,SHOULD,APPROVED,Product specification,Connectivity
+REQ-015,Over-the-air firmware update,Firmware shall be updatable over the air. A failed update shall roll back to the previous version.,Connectivity,SHOULD,APPROVED,Product specification,Firmware
+REQ-016,Encrypted backend communication,All backend communication shall use TLS 1.2 or later with server certificate validation.,Security,MUST,APPROVED,OCPP security whitepaper,Connectivity
+REQ-017,Signed firmware,The bootloader shall reject firmware images that are not signed with the manufacturer key.,Security,MUST,APPROVED,EU Cyber Resilience Act,Firmware
+REQ-018,RFID authorisation,Users shall authorise a session with an ISO 14443 RFID card. Unknown cards shall be rejected.,Security,SHOULD,APPROVED,Product specification,Firmware
+REQ-019,LED status ring,The LED ring shall show five distinct states that are visible in direct sunlight.,Usability,SHOULD,APPROVED,UX guidelines,UX
+REQ-020,Live power in mobile app,The mobile app should show the live charging power with a latency of 5 s or less.,Usability,COULD,APPROVED,UX guidelines,UX
+REQ-021,Boot time,The charger shall be ready to charge within 60 s after power-on.,Performance,SHOULD,APPROVED,Product specification,Firmware
+REQ-022,Operating temperature,The charger shall operate between -25 °C and +50 °C ambient temperature.,Environmental,MUST,APPROVED,Product specification,Power Electronics
+REQ-023,Ingress protection IP55,The enclosure shall meet ingress protection IP55.,Environmental,MUST,APPROVED,IEC 60529,Mechanical
+REQ-024,Plug & Charge readiness,The hardware should be ready for ISO 15118 Plug & Charge (powerline communication module).,Regulatory,SHOULD,DRAFT,ISO 15118-2,Connectivity

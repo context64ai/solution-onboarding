@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!-- SLOT:title The report title, plain text --></title>
+<style>
+  /* Keep this style block unchanged: it is the corporate look of every generated report. */
+  :root {
+    --ink: #1f2933; --muted: #52606d; --line: #e4e7eb; --paper: #ffffff; --wash: #f5f7fa;
+    --accent: #2f5fd0; --good: #2e9d5b; --bad: #d64545; --warn: #e0a030;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--wash); color: var(--ink);
+         font: 15px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 40px 32px 64px; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 20px; margin-bottom: 28px; }
+  header .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
+  header h1 { margin: 6px 0 4px; font-size: 30px; line-height: 1.2; }
+  header p { margin: 0; color: var(--muted); }
+  section { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 24px 28px; margin-bottom: 22px; }
+  section h2 { margin: 0 0 14px; font-size: 18px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; background: none; border: 0; padding: 0; }
+  .kpi { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 10px; padding: 16px 18px; }
+  .kpi.bad { border-top-color: var(--bad); }
+  .kpi.good { border-top-color: var(--good); }
+  .kpi-value { display: block; font-size: 30px; font-weight: 700; line-height: 1.1; }
+  .kpi-label { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .chart svg, .chart img { width: 100%; height: auto; max-height: 420px; }
+  ul.findings, section ul { margin: 0; padding-left: 20px; }
+  section li { margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; color: var(--muted); font-weight: 600; border-bottom: 2px solid var(--line); padding: 8px 10px; }
+  td { border-bottom: 1px solid var(--line); padding: 8px 10px; vertical-align: top; }
+  td.status-verified, td.status-passed { color: var(--good); font-weight: 600; }
+  td.status-failing, td.status-failed, td.status-uncovered { color: var(--bad); font-weight: 600; }
+  td.status-not_verified, td.status-blocked, td.status-not_run { color: var(--warn); font-weight: 600; }
+  footer { color: var(--muted); font-size: 12.5px; text-align: center; margin-top: 30px; }
+  @media print { body { background: #fff; } section, .kpi { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="eyebrow">Engineering report</div>
+    <h1><!-- SLOT:title The report title, plain text, e.g. "Test coverage report" --></h1>
+    <p><!-- SLOT:subtitle One line: what the report covers and the data it is based on --></p>
+  </header>
+
+  <section class="kpis">
+    <!-- SLOT:kpis
+         3 to 5 key figures, one card each, exactly in this markup:
+         <div class="kpi"><span class="kpi-value">75 %</span><span class="kpi-label">Requirements with a test case</span></div>
+         Add the class "bad" to a card that needs attention ("kpi bad") and "good" to a healthy one. -->
+  </section>
+
+  <section>
+    <h2>Summary</h2>
+    <!-- SLOT:summary 2 to 4 short paragraphs (<p>) for a manager: the state, the biggest risks, what to do next. -->
+  </section>
+
+  <section class="chart">
+    <h2>Overview</h2>
+    <!-- SLOT:chart ONE chart as inline <svg> (preferred) or <img src="data:image/png;base64,...">. No external files. -->
+  </section>
+
+  <section>
+    <h2>Findings</h2>
+    <!-- SLOT:findings A <ul> with one <li> per finding, most important first. Start each with the record ID in <strong>. -->
+  </section>
+
+  <section>
+    <h2>Details</h2>
+    <!-- SLOT:table One <table> with <thead>/<tbody>, one row per record. Put the status in a cell with the class
+         "status-<value in lower case>", e.g. <td class="status-failing">FAILING</td>, so it gets its colour. -->
+  </section>
+
+  <footer><!-- SLOT:footer When it was generated and from which files --></footer>
+
+</div>
+</body>
+</html>
